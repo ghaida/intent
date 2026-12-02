@@ -239,7 +239,9 @@ if (rail || markers.length) {
   notesBtn = document.createElement('button');
   notesBtn.className = 'notes-toggle';
   const controls = document.querySelector('.board-controls');
-  controls?.insertBefore(notesBtn, controls.querySelector('[data-toggle-theme]'));
+  /* the switches that act only in slides sit left of the view switch, so
+     the view switch and the theme never move when they come and go */
+  controls?.insertBefore(notesBtn, controls.querySelector('.view-toggle'));
   notesBtn.addEventListener('click', () => {
     notesHidden = !notesHidden;
     try { localStorage.setItem('wf-notes', notesHidden ? 'hidden' : 'shown'); } catch (e) {}
@@ -252,10 +254,11 @@ if (rail) {
   railTitle.className = 'note-rail-title';
   railTitle.textContent = 'Notes';
   rail.prepend(railTitle);
-  /* the sidebar toggle joins the header's tools, last, above the rail */
+  /* the sidebar toggle joins the header's tools left of the notes switch,
+     so hiding the notes removes it without moving the notes switch */
   collapseBtn = document.createElement('button');
   collapseBtn.className = 'note-collapse';
-  document.querySelector('.board-controls')?.append(collapseBtn);
+  notesBtn.parentNode?.insertBefore(collapseBtn, notesBtn);
   collapseBtn.addEventListener('click', () => {
     railCollapsed = !railCollapsed;
     try { localStorage.setItem('wf-notes-rail', railCollapsed ? 'collapsed' : 'open'); } catch (e) {}
