@@ -217,6 +217,9 @@ Write **one self-contained file per rung** — `wireframes-<topic>-thumbnails.ht
       <h1 class="board-title">[PROJECT] — wireframes</h1>
     </div>
     <div class="board-controls">
+      <!-- viewer.js adds the sidebar toggle and the notes switch here,
+           before the view switch, when the board has notes; it names
+           every switch for its tooltip -->
       <nav class="view-toggle" aria-label="View">
         <!-- icon buttons: viewer.css draws each icon and shows the
              aria-label as its tooltip on hover and focus -->
@@ -225,9 +228,6 @@ Write **one self-contained file per rung** — `wireframes-<topic>-thumbnails.ht
         <!-- Include ONLY when a prototype was requested: -->
         <button data-setview="proto" aria-pressed="false" aria-label="Prototype"></button>
       </nav>
-      <!-- viewer.js adds the notes switch here, and the sidebar toggle
-           last, when the board has notes; it names every switch for
-           its tooltip -->
       <!-- Omit for a host app that sets the look; pin data-theme on <body> instead -->
       <button class="theme-toggle" data-toggle-theme>
         <span class="swatch" aria-hidden="true"></span>

@@ -65,9 +65,13 @@ body {
 .board-controls {
   display: flex; align-items: center; flex-wrap: wrap;
   gap: var(--sp-3) var(--sp-1);
+  /* right-aligned on its own line too, so the switches that come and go
+     on the left never move the view switch */
+  margin-left: auto;
 }
-/* the views are one group; the stage switches sit apart as a pair */
+/* the views are one group; the switches on either side sit apart from it */
 .view-toggle { margin-right: var(--sp-5); }
+.notes-toggle { margin-right: var(--sp-5); }
 
 /* the chrome's buttons are icons: each carries an aria-label, and the
    label shows as a tooltip (below) */
@@ -137,7 +141,7 @@ body[data-view="proto"] [data-go]:focus-visible {
 
 /* Notes, theme and the sidebar are stage-mode switches, not views:
    borderless icon buttons, each icon reading as its current state.
-   The sidebar toggle comes last, above the rail it opens and closes */
+   The sidebar toggle and the notes switch sit left of the view switch */
 .theme-toggle, .notes-toggle, .note-collapse {
   position: relative;
   display: inline-flex; align-items: center; justify-content: center;
@@ -146,19 +150,19 @@ body[data-view="proto"] [data-go]:focus-visible {
   color: var(--chrome-ink);
 }
 .theme-toggle:hover, .notes-toggle:hover, .note-collapse:hover { color: var(--chrome-fg); }
-/* notes: a speech bubble while the notes show, struck through while
+/* notes: a sticky note while the notes show, struck through while
    hidden. Chrome ink: indigo stays with the annotations */
 .notes-toggle { --icon: var(--icon-notes); }
 body[data-notes="hidden"] .notes-toggle { --icon: var(--icon-notes-off); }
 /* the sidebar: its right pane fills while the rail is open */
 .note-collapse { --icon: var(--icon-sidebar-open); }
 body[data-notes="collapsed"] .note-collapse { --icon: var(--icon-sidebar); }
-/* a switch with nothing to act on keeps its place, so the header
-   doesn't shift: grid and prototype show no notes, and hidden notes
-   leave no rail to collapse */
+/* a switch with nothing to act on takes no space: grid and prototype
+   show no notes, and hidden notes leave no rail to collapse. Both sit
+   left of the view switch, so no control a person clicks moves */
 body[data-view="proto"] :is(.notes-toggle, .note-collapse),
 body[data-view="grid"] :is(.notes-toggle, .note-collapse),
-body[data-notes="hidden"] .note-collapse { visibility: hidden; }
+body[data-notes="hidden"] .note-collapse { display: none; }
 .theme-toggle .swatch {
   width: var(--ic-sm); height: var(--ic-sm); border-radius: var(--r-full);
   border: 1px solid currentColor;

@@ -204,6 +204,9 @@ Write **one self-contained file per rung** — `wireframes-<topic>-thumbnails.ht
       <h1 class="board-title">[PROJECT] — wireframes</h1>
     </div>
     <div class="board-controls">
+      <!-- viewer.js adds the sidebar toggle and the notes switch here,
+           before the view switch, when the board has notes; it names
+           every switch for its tooltip -->
       <nav class="view-toggle" aria-label="View">
         <!-- icon buttons: viewer.css draws each icon and shows the
              aria-label as its tooltip on hover and focus -->
@@ -212,9 +215,6 @@ Write **one self-contained file per rung** — `wireframes-<topic>-thumbnails.ht
         <!-- Include ONLY when a prototype was requested: -->
         <button data-setview="proto" aria-pressed="false" aria-label="Prototype"></button>
       </nav>
-      <!-- viewer.js adds the notes switch here, and the sidebar toggle
-           last, when the board has notes; it names every switch for
-           its tooltip -->
       <!-- Omit for a host app that sets the look; pin data-theme on <body> instead -->
       <button class="theme-toggle" data-toggle-theme>
         <span class="swatch" aria-hidden="true"></span>
@@ -1037,9 +1037,13 @@ body {
 .board-controls {
   display: flex; align-items: center; flex-wrap: wrap;
   gap: var(--sp-3) var(--sp-1);
+  /* right-aligned on its own line too, so the switches that come and go
+     on the left never move the view switch */
+  margin-left: auto;
 }
-/* the views are one group; the stage switches sit apart as a pair */
+/* the views are one group; the switches on either side sit apart from it */
 .view-toggle { margin-right: var(--sp-5); }
+.notes-toggle { margin-right: var(--sp-5); }
 
 /* the chrome's buttons are icons: each carries an aria-label, and the
    label shows as a tooltip (below) */
@@ -1109,7 +1113,7 @@ body[data-view="proto"] [data-go]:focus-visible {
 
 /* Notes, theme and the sidebar are stage-mode switches, not views:
    borderless icon buttons, each icon reading as its current state.
-   The sidebar toggle comes last, above the rail it opens and closes */
+   The sidebar toggle and the notes switch sit left of the view switch */
 .theme-toggle, .notes-toggle, .note-collapse {
   position: relative;
   display: inline-flex; align-items: center; justify-content: center;
@@ -1118,19 +1122,19 @@ body[data-view="proto"] [data-go]:focus-visible {
   color: var(--chrome-ink);
 }
 .theme-toggle:hover, .notes-toggle:hover, .note-collapse:hover { color: var(--chrome-fg); }
-/* notes: a speech bubble while the notes show, struck through while
+/* notes: a sticky note while the notes show, struck through while
    hidden. Chrome ink: indigo stays with the annotations */
 .notes-toggle { --icon: var(--icon-notes); }
 body[data-notes="hidden"] .notes-toggle { --icon: var(--icon-notes-off); }
 /* the sidebar: its right pane fills while the rail is open */
 .note-collapse { --icon: var(--icon-sidebar-open); }
 body[data-notes="collapsed"] .note-collapse { --icon: var(--icon-sidebar); }
-/* a switch with nothing to act on keeps its place, so the header
-   doesn't shift: grid and prototype show no notes, and hidden notes
-   leave no rail to collapse */
+/* a switch with nothing to act on takes no space: grid and prototype
+   show no notes, and hidden notes leave no rail to collapse. Both sit
+   left of the view switch, so no control a person clicks moves */
 body[data-view="proto"] :is(.notes-toggle, .note-collapse),
 body[data-view="grid"] :is(.notes-toggle, .note-collapse),
-body[data-notes="hidden"] .note-collapse { visibility: hidden; }
+body[data-notes="hidden"] .note-collapse { display: none; }
 .theme-toggle .swatch {
   width: var(--ic-sm); height: var(--ic-sm); border-radius: var(--r-full);
   border: 1px solid currentColor;
@@ -1734,7 +1738,9 @@ if (rail || markers.length) {
   notesBtn = document.createElement('button');
   notesBtn.className = 'notes-toggle';
   const controls = document.querySelector('.board-controls');
-  controls?.insertBefore(notesBtn, controls.querySelector('[data-toggle-theme]'));
+  /* the switches that act only in slides sit left of the view switch, so
+     the view switch and the theme never move when they come and go */
+  controls?.insertBefore(notesBtn, controls.querySelector('.view-toggle'));
   notesBtn.addEventListener('click', () => {
     notesHidden = !notesHidden;
     try { localStorage.setItem('wf-notes', notesHidden ? 'hidden' : 'shown'); } catch (e) {}
@@ -1747,10 +1753,11 @@ if (rail) {
   railTitle.className = 'note-rail-title';
   railTitle.textContent = 'Notes';
   rail.prepend(railTitle);
-  /* the sidebar toggle joins the header's tools, last, above the rail */
+  /* the sidebar toggle joins the header's tools left of the notes switch,
+     so hiding the notes removes it without moving the notes switch */
   collapseBtn = document.createElement('button');
   collapseBtn.className = 'note-collapse';
-  document.querySelector('.board-controls')?.append(collapseBtn);
+  notesBtn.parentNode?.insertBefore(collapseBtn, notesBtn);
   collapseBtn.addEventListener('click', () => {
     railCollapsed = !railCollapsed;
     try { localStorage.setItem('wf-notes-rail', railCollapsed ? 'collapsed' : 'open'); } catch (e) {}
