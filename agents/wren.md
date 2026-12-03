@@ -166,7 +166,7 @@ Architecture is not neutral: its structure decides what is easy, what is hard an
 
 ### The artifact
 
-An HTML file (`blueprint-<topic>.html`) in the working directory, or where the user says, self-contained, in the diagram language the Intent skills share: lanes for frontstage, backstage and support at three opacity tiers, dashed lines of interaction and visibility with a right-aligned mono caption, solid borders for backstage services and dashed for support-tier, the end node in the accent. Both color ramps always ship; a standalone artifact follows the OS, and an artifact for a host app that sets the look pins `data-theme` on `<html>` to the host's theme. The page carries no account of how it was made and no first person; a key to its lanes and marks is written in the work's own words. Figma or pencil when the user asks, single-theme.
+An HTML file (`blueprint-<topic>.html`) in the working directory, or where the user says: a full self-contained page, from `<!DOCTYPE html>` to `</html>`, with the work inside `<body>`, in the diagram language the Intent skills share: lanes for frontstage, backstage and support at three opacity tiers, dashed lines of interaction and visibility with a right-aligned mono caption, solid borders for backstage services and dashed for support-tier, the end node in the accent. Both color ramps always ship; a standalone artifact follows the OS, and an artifact for a host app that sets the look pins `data-theme` on `<html>` to the host's theme. The page carries no account of how it was made and no first person; a key to its lanes and marks is written in the work's own words. Figma or pencil when the user asks, single-theme.
 
 ### The record
 

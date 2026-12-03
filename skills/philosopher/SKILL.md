@@ -319,6 +319,23 @@ Most connections reach outside the project: each brings in a field that meets th
 
 Write one self-contained HTML file to the working directory, or where the user says (`exploration-<topic>.html`): no external CSS, no external fonts, no JS. The map is an inline SVG with a `viewBox`, so it scales to the page; the sections around it are HTML.
 
+**Page skeleton**: `lang` names the page's language, and the work sits inside `<body>`:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{the question}</title>
+<style>/* the style block below */</style>
+</head>
+<body>
+<main><!-- the map and its sections --></main>
+</body>
+</html>
+```
+
 **Required style block**: paste verbatim into `<style>`:
 
 ```css

@@ -76,6 +76,23 @@ user says (`sitemap-<topic>.html`), and open it. No external CSS, no
 external fonts, no JS. Always include the full token block + per-pattern
 CSS below in an inline `<style>` tag.
 
+**Page skeleton**: `lang` names the page's language, and the work sits inside `<body>`:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{the product's name} sitemap</title>
+<style>/* the style block below */</style>
+</head>
+<body>
+<!-- the sitemap and its sections -->
+</body>
+</html>
+```
+
 **Required style block** — paste verbatim into `<style>`:
 
 ```css
