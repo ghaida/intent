@@ -232,10 +232,12 @@ body[data-notes="hidden"] .note-collapse { display: none; }
   align-items: flex-start; }
 /* idea boards: cards share row lines via subgrid, so every caption
    starts on the same line across a row regardless of fragment
-   height — stage heights equalize to the row's tallest */
+   height — stage heights equalize to the row's tallest. The cards
+   share the row's width, so the grid reaches its right edge; 320px
+   keeps them near the ~360px a vignette is drawn at */
 .frame-grid:has(.vignette) {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 360px));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
   column-gap: var(--sp-6); row-gap: 0;
 }
 .frame-grid:has(.vignette) > .frame { width: auto !important; /* the track owns the width */ }
