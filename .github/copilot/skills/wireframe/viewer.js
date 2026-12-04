@@ -238,10 +238,6 @@ let collapseBtn = null;
 if (rail || markers.length) {
   notesBtn = document.createElement('button');
   notesBtn.className = 'notes-toggle';
-  const controls = document.querySelector('.board-controls');
-  /* the switches that act only in slides sit left of the view switch, so
-     the view switch and the theme never move when they come and go */
-  controls?.insertBefore(notesBtn, controls.querySelector('.view-toggle'));
   notesBtn.addEventListener('click', () => {
     notesHidden = !notesHidden;
     try { localStorage.setItem('wf-notes', notesHidden ? 'hidden' : 'shown'); } catch (e) {}
@@ -254,17 +250,32 @@ if (rail) {
   railTitle.className = 'note-rail-title';
   railTitle.textContent = 'Notes';
   rail.prepend(railTitle);
-  /* the sidebar toggle joins the header's tools left of the notes switch,
-     so hiding the notes removes it without moving the notes switch */
   collapseBtn = document.createElement('button');
   collapseBtn.className = 'note-collapse';
-  notesBtn.parentNode?.insertBefore(collapseBtn, notesBtn);
   collapseBtn.addEventListener('click', () => {
     railCollapsed = !railCollapsed;
     try { localStorage.setItem('wf-notes-rail', railCollapsed ? 'collapsed' : 'open'); } catch (e) {}
     setNotes();
   });
 }
+/* the sidebar toggle and the notes switch act only in slides, so they
+   sit on the side of the controls away from the edge the row holds:
+   left of the view switch beside the title, and at the row's end on a
+   phone, where the row starts at the left edge (600px, as in
+   viewer.css). The sidebar toggle comes first, so hiding the notes
+   removes it without moving the notes switch. Nothing a person clicks
+   moves when they come and go */
+const phone = matchMedia('(max-width: 600px)');
+function placeSwitches() {
+  const controls = document.querySelector('.board-controls');
+  const views = controls?.querySelector('.view-toggle');
+  const switches = [collapseBtn, notesBtn].filter(Boolean);
+  if (!controls || !switches.length) return;
+  if (phone.matches) controls.append(...switches);
+  else switches.forEach(b => controls.insertBefore(b, views));
+}
+placeSwitches();
+phone.addEventListener('change', placeSwitches);
 function setNotes() {
   if (!notesBtn) return;
   document.body.dataset.notes = notesHidden ? 'hidden' : railCollapsed ? 'collapsed' : 'open';

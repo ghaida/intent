@@ -51,11 +51,14 @@ body {
 
 /* ── header ─────────────────────────────────────────────────────── */
 
+/* the title column takes the free space and wraps its own text, so the
+   controls hold the header's right edge and never drop to a line of
+   their own. A phone stacks them under the title (below) */
 .board-header {
-  display: flex; align-items: baseline; justify-content: space-between;
-  flex-wrap: wrap; row-gap: var(--sp-3); /* controls drop below the title on narrow screens — the chrome never causes page overflow */
+  display: flex; align-items: baseline; gap: var(--sp-6);
   margin-bottom: var(--sp-8);
 }
+.board-id { flex: 1 1 0; min-width: 0; overflow-wrap: break-word; }
 /* the board header: an h1 title at display size, alone */
 .board-title {
   font-family: var(--display); font-size: var(--t-xl);
@@ -63,15 +66,21 @@ body {
   letter-spacing: -0.02em; color: var(--chrome-fg); margin: 0;
 }
 .board-controls {
-  display: flex; align-items: center; flex-wrap: wrap;
+  display: flex; align-items: center; flex-wrap: wrap; flex: none;
   gap: var(--sp-3) var(--sp-1);
-  /* right-aligned on its own line too, so the switches that come and go
-     on the left never move the view switch */
-  margin-left: auto;
 }
 /* the views are one group; the switches on either side sit apart from it */
 .view-toggle { margin-right: var(--sp-5); }
 .notes-toggle { margin-right: var(--sp-5); }
+/* a phone stacks the title over the controls, which start at the left
+   edge under it. There viewer.js moves the switches that act only in
+   slides to the row's end, at the same 600px, so the view switch and
+   the theme still never move */
+@media (max-width: 600px) {
+  .board-header { flex-direction: column; align-items: flex-start; gap: var(--sp-3); }
+  .board-id { flex: none; }
+  .notes-toggle { margin-right: 0; }
+}
 
 /* the chrome's buttons are icons: each carries an aria-label, and the
    label shows as a tooltip (below) */
