@@ -282,13 +282,19 @@ body[data-view="grid"] .plate-open:hover { color: var(--chrome-fg); }
    frame in slides, and its controls stay inert here. As many tiles per
    row as fit, one per row on a phone. Idea boards keep their own grid
    above. */
+/* the tiles in a row share its row lines (subgrid): a title that wraps
+   to two lines moves every title row's bottom, so no preview sits
+   below its neighbours */
 body[data-view="grid"] .frame-grid:not(:has(.vignette)) {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
-  gap: var(--sp-8) var(--sp-6); align-items: start;
+  column-gap: var(--sp-6); row-gap: 0;
+  margin-bottom: calc(var(--sp-8) * -1); /* the last row's space below is the section's */
 }
 body[data-view="grid"] .frame-grid:not(:has(.vignette)) > .frame {
   width: auto !important; min-width: 0; /* the track owns the width */
   display: grid; grid-template-columns: minmax(0, 1fr); cursor: pointer;
+  grid-row: span 2; grid-template-rows: subgrid; row-gap: 0;
+  margin-bottom: var(--sp-8);
 }
 /* the panel: the tile's one size, behind the scaled frame */
 body[data-view="grid"] .frame-grid:not(:has(.vignette)) > .frame::before {
