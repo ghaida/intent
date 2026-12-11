@@ -217,9 +217,9 @@ Write **one self-contained file per rung** — `wireframes-<topic>-thumbnails.ht
       <h1 class="board-title">[PROJECT] — wireframes</h1>
     </div>
     <div class="board-controls">
-      <!-- viewer.js adds the sidebar toggle and the notes switch here,
-           before the view switch, when the board has notes; it names
-           every switch for its tooltip -->
+      <!-- when the board has notes, viewer.js adds the sidebar toggle
+           and the notes switch here before the view switch, or at the
+           row's end on a phone; it names every switch for its tooltip -->
       <nav class="view-toggle" aria-label="View">
         <!-- icon buttons: viewer.css draws each icon and shows the
              aria-label as its tooltip on hover and focus -->
